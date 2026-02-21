@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MR Trader AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:20px;
+}
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+margin-top:20px;
+}
+button{
+padding:15px 30px;
+background:#00ff88;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+}
+.signal{
+font-size:30px;
+margin-top:20px;
+color:#00ff88;
+}
+</style>
+</head>
+<body>
+
+<h1>MR Trader AI</h1>
+<h3>Live Market Signal</h3>
+
+<div class="card">
+<select id="market">
+<option>EUR/USD</option>
+<option>USD/JPY</option>
+<option>GBP/USD</option>
+<option>BTC/USDT</option>
+<option>ETH/USDT</option>
+</select>
+<br><br>
+<button onclick="generateSignal()">Analyze Market</button>
+<div class="signal" id="result"></div>
+</div>
+
+<script>
+function generateSignal(){
+let signals=["BUY","SELL"];
+let random=Math.floor(Math.random()*2);
+document.getElementById("result").innerHTML=signals[random];
+}
+</script>
+
+</body>
+</html>
